@@ -4,6 +4,8 @@ A real-time boxing RPG for the phone: build a boxer, fight through the amateurs 
 
 - `src/` game source (`head.html` styles, `js/*.js` concatenated in order)
 - `build.sh` builds `docs/` (PWA for GitHub Pages), `Twelve-Rounds-offline.html` and `dist/`
+- `android/` the Android app: the `docs/` build in a full-screen WebView, installed and updated by the app hub
+  (`src/js/72-android.js` is its side of the bridge). Releases, signing and moving a career in: `RELEASES.md`
 - `tests/` Playwright bot and career-sim regression suite
 - Dev mode: tap the title logo five times (or open with `#dev`)
 

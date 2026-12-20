@@ -76,7 +76,7 @@ function devBadge(){
 function toggleDev(on){Settings.dev=on??!Settings.dev;saveSettings();devBadge();toast(Settings.dev?'Dev mode on':'Dev mode off');if(!Settings.dev&&UI.cur==='dev')UI.go(G?'home':'title')}
 
 /* ---- service worker (PWA builds only) ---- */
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!location.hostname.endsWith('claude.ai')&&typeof PWA_BUILD!=='undefined'){
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!location.hostname.endsWith('claude.ai')&&typeof PWA_BUILD!=='undefined'&&!window.TRApp){
   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
 function start(data){
