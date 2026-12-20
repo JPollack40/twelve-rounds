@@ -1,4 +1,8 @@
 node_modules/
+# Mixamo files and source models live in the private twelve-rounds-assets repo, not here
+tools/mixamo/
+assets/models/*_src.glb
+assets/models/boxer_base_*.glb
 dist/
 *.log
 # Android app (android/)

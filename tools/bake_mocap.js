@@ -1,11 +1,12 @@
-// Bake the Mixamo animations in tools/mixamo/*.fbx into compact clips for the game (assets/mocap.json).
+// Bake the Mixamo animations into compact clips for the game (assets/mocap.json). The raw FBX files are in the private
+// twelve-rounds-assets repo (mixamo/*.fbx): clone it next to this one, or point TR_ASSETS at it.
 // Each frame stores, in Mixamo world space (cm): the hips position, the world rotation of the hips, middle spine and head
 // relative to the T-pose, and the world direction of each limb segment (upper arm, forearm, hand, thigh, shin) on both sides.
 // Then the head, neck and hand positions relative to the hips (tenths of a cm). The game aims its own bones along the directions, so
 // the clips fit any body; the positions place bodies that are not built like a boxer. Values are quantised to int16.
 // Needs Playwright and three@0.160 (FBXLoader): THREE_DIR=/path/to/node_modules/three node tools/bake_mocap.js
 const http=require('http'),fs=require('fs'),path=require('path'),{chromium}=require('playwright');
-const ROOT=path.join(__dirname,'..'),MIX=path.join(__dirname,'mixamo'),THREE_DIR=process.env.THREE_DIR||path.dirname(require.resolve('three/package.json'));
+const ROOT=path.join(__dirname,'..'),MIX=path.join(process.env.TR_ASSETS||path.join(ROOT,'..','twelve-rounds-assets'),'mixamo'),THREE_DIR=process.env.THREE_DIR||path.dirname(require.resolve('three/package.json'));
 const OUT=path.join(ROOT,'assets','mocap.json');
 const slug=f=>f.replace(/\.fbx$/i,'').replace(/\((\d)\)/,'$1').replace(/[^A-Za-z0-9]+/g,' ').trim().split(' ').map((w,i)=>i?w[0].toUpperCase()+w.slice(1).toLowerCase():w.toLowerCase()).join('');
 const LONG=/dance|thriller/i;

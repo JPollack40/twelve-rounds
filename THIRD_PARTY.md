@@ -4,17 +4,20 @@ Twelve Rounds' own code and art are under the [MIT License](LICENSE). The files 
 belong to someone else, or came from an outside tool whose terms decide who owns them. Each keeps its
 own license or terms, and none of it is covered by this repo's MIT License.
 
+The raw Mixamo files and the source models were moved out of this repo on 2026-12-20, into a private
+repo (`JPollack40/twelve-rounds-assets`). Only what the game needs to build stays here. Older commits
+still contain the moved files.
+
 | What | Where | Owner | License or terms | Can a public repo share it? |
 |---|---|---|---|---|
 | Three.js r160 | `src/vendor/three.min.js`; inlined in `docs/` and `Twelve-Rounds-offline.html`; loaded from cdnjs by the claude.ai build | Three.js authors | MIT | Yes, with its notice kept |
 | Google Fonts: Alfa Slab One, Barlow, Barlow Condensed | Loaded from fonts.googleapis.com at run time; no font files are in the repo | Their designers | SIL Open Font License 1.1 | Not shipped here, so nothing to share |
 | Gradle wrapper | `android/gradlew`, `android/gradlew.bat`, `android/gradle/wrapper/` | Gradle authors | Apache License 2.0 | Yes |
-| Mixamo animations (32 clips) | `tools/mixamo/*.fbx`, except the two T-poses | Adobe | Adobe's Mixamo terms | **Open question (below)** |
-| Mixamo auto-rig of the boxer models | `tools/mixamo/T-Pose Male.fbx`, `T-Pose Female.fbx` | Adobe's rig on the models below | Adobe's Mixamo terms, plus the models' own terms | **Open question (below)** |
-| Motion data baked from those clips | `assets/mocap.json`; embedded in every build | Derived from Adobe's clips | Adobe's Mixamo terms | Yes inside the game; as loose data, see below |
-| Generated base models | `assets/models/boxer_base_m.glb`, `boxer_base_m_src.glb`, `boxer_base_f_src.glb` | Depends on the tool that made them | That tool's terms | **Open question (below)** |
-| Models made from them | `assets/models/boxer.glb`, `boxer_f.glb`; `tools/mixamo/boxer_m.zip`, `boxer_f.zip`; embedded in every build | Same as the base models | Same as the base models | **Open question (below)** |
-| Duncan V. model | `assets/models/duncan_src.glb`, `duncan.glb`; `tools/mixamo/DUNCAN_HUMANOID_v5.zip`; embedded in every build | Not recorded in the repo | Not recorded | **Open question (below)** |
+| Mixamo animations (32 clips), T-poses and upload zips | **Moved** to the private repo (`mixamo/`) | Adobe; the T-poses are Adobe's rig on the models below | Adobe's Mixamo terms | Kept private |
+| Motion data baked from those clips | `assets/mocap.json`; embedded in every build | Derived from Adobe's clips | Adobe's Mixamo terms | Shipped as part of the game (below) |
+| Generated base models | **Moved** to the private repo (`models/`) | Depends on the tool that made them | That tool's terms | Kept private |
+| Built boxer models | `assets/models/boxer.glb`, `boxer_f.glb`; embedded in every build | Same as the base models | Same as the base models | **Open question (below)** |
+| Duncan V. model | Source **moved** to the private repo (`models/duncan_src.glb`); built `assets/models/duncan.glb` stays, embedded in every build | Not recorded | Not recorded | **Open question (below)** |
 
 ## Three.js
 
@@ -52,42 +55,35 @@ back to the device's own fonts.
 The standard Gradle wrapper scripts and `gradle-wrapper.jar`, under the
 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Their headers say so.
 
+## Mixamo files
+
+The raw Mixamo animation FBX files, the two T-poses (the boxer models on Mixamo's auto-rig) and the
+OBJ zips uploaded to Mixamo are in the private repo. Adobe lets you use Mixamo animations royalty-free
+inside your own projects, games included. As far as we know, its terms don't let you share the raw files
+on their own, which is why they're private now. This hasn't been checked against Adobe's current wording
+yet: Adobe's help site couldn't be reached when this file was written. See the
+[Mixamo FAQ](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html).
+
+`assets/mocap.json` is the game's own compact bake of those clips (`tools/bake_mocap.js`). It stays here
+because every build embeds it, and shipping motion inside the game is use in a project. To re-bake it,
+clone the private repo next to this one (or point `TR_ASSETS` at it).
+
 ## Open questions
 
-These need an answer from the repo owner before the repo is called fully in order. Nothing has been
-removed or moved while they're open.
-
-### Mixamo files
-
-What they are:
-
-- The 32 clips in `tools/mixamo/` are raw Mixamo animation FBX files. They hold only Mixamo's skeleton
-  and motion, with no Adobe characters in them.
-- The two T-pose files are the boxer models after Mixamo's auto-rigger: the boxer mesh on Mixamo's
-  skeleton.
-- `assets/mocap.json` is the game's own compact bake of the clips (`tools/bake_mocap.js`). It's
-  embedded in every build.
-
-The concern: Adobe lets you use Mixamo animations royalty-free inside your own projects, games included.
-As far as we know, its terms don't let you share the raw files on their own, and a public repo does
-exactly that. **This hasn't been checked against Adobe's current wording yet**: Adobe's help site
-couldn't be reached when this file was written. Read the
-[Mixamo FAQ](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) before deciding.
-
-If the raw files can't be shared, the likely fix is to take `tools/mixamo/*.fbx` out of the public repo
-and keep them privately. They're only needed to re-bake `mocap.json`. Shipping the baked motion inside
-the game should be fine, since that's use in a project.
+These need an answer from the repo owner. Until then, the files stay out of the MIT License.
 
 ### The generated boxer models
 
 The men's and women's base models were made with an outside 3D generator. The repo doesn't record which
-one, or which plan was used. Who owns the output, and whether it may be shared, depends on that tool's
-terms. Some free plans grant the tool a license, ask for credit, or keep ownership. Note the tool and the
-terms that applied, then say here whether the models may be shared.
+one, or which plan was used. The source files are now private, but the built `boxer.glb` and
+`boxer_f.glb` are still here and in every build of the game. Who owns them, and whether they may be
+shared, depends on that tool's terms. Some free plans grant the tool a license, ask for credit, or keep
+ownership. Note the tool and the terms that applied here.
 
 ### Duncan V.
 
 The Duncan model was supplied for the game, and the repo doesn't record where it came from. In the game
 he's "everyone's favorite office mascot". If he's based on a real company's mascot or another
-character, that owner's rights apply to the model and his likeness, whoever built the mesh. Note where
-he came from here.
+character, that owner's rights apply to the model and his likeness, whoever built the mesh. His source
+model is now private, but the built `duncan.glb` is still here and in every build. Note where he came
+from here.

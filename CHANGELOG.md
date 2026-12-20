@@ -24,5 +24,7 @@ First Android release, installed on a Samsung Galaxy Z Fold 8 through the app hu
 ### Docs
 - MIT [LICENSE](LICENSE) for the game's own code and art.
 - [THIRD_PARTY.md](THIRD_PARTY.md): what isn't covered by it, with owners and terms, plus the open
-  questions about the Mixamo files, the generated models and the Duncan model.
+  questions about the generated models and the Duncan model.
+- The raw Mixamo files and the source models moved to a private repo. The game's built models and
+  motion data stay, so builds are unchanged.
 - README: how to play (browser and Android), and Privacy, Disclaimer and License sections.

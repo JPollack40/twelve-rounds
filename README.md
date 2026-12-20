@@ -20,6 +20,8 @@ save** and **Import save** (more in [RELEASES.md](RELEASES.md)).
 - `android/` the Android app: the `docs/` build in a full-screen WebView, installed and updated by the app hub
   (`src/js/72-android.js` is its side of the bridge). Releases, signing and moving a career in: `RELEASES.md`
 - `tests/` Playwright bot and career-sim regression suite
+- Raw Mixamo files and source models: the private `twelve-rounds-assets` repo. Clone it next to this one to
+  re-bake `assets/mocap.json` or rebuild the models; the game builds without it
 - Dev mode: tap the title logo five times (or open with `#dev`)
 
 ## Tests
@@ -212,5 +214,7 @@ own licenses or terms:
 - Three.js (MIT, its own notice);
 - the Google Fonts (OFL, loaded at run time);
 - the Gradle wrapper (Apache 2.0);
-- the Mixamo animation files and the motion data made from them (Adobe's terms);
-- the generated boxer models and the Duncan model, whose terms are still to be recorded.
+- the motion data made from Mixamo animations (Adobe's terms);
+- the boxer models and the Duncan model, whose terms are still to be recorded.
+
+The raw Mixamo files and the source models are kept in a private repo, not here.
