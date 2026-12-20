@@ -2,6 +2,19 @@
 
 A real-time boxing RPG for the phone: build a boxer, fight through the amateurs and the pro ranks, face legends and story chapters drawn from boxing history.
 
+## Play
+
+**In a browser:** open <https://jpollack40.github.io/twelve-rounds/>. It works on phones, tablets and
+computers, and you can add it to your home screen. Careers are saved in that browser.
+
+**On Android:** install **Twelve Rounds** from the app hub, which also keeps it up to date. Or download
+`twelve-rounds-<version>.apk` from the [Releases](https://github.com/JPollack40/twelve-rounds/releases)
+page and open it on the phone; Android asks you to allow installs from that source first. The app keeps
+its own careers, separate from the browser's. To move a career between them, use **Settings > Export
+save** and **Import save** (more in [RELEASES.md](RELEASES.md)).
+
+## Development
+
 - `src/` game source (`head.html` styles, `js/*.js` concatenated in order)
 - `build.sh` builds `docs/` (PWA for GitHub Pages), `Twelve-Rounds-offline.html` and `dist/`
 - `android/` the Android app: the `docs/` build in a full-screen WebView, installed and updated by the app hub
@@ -142,3 +155,62 @@ On fight night pick a plan: Work the body (a third of landed punches to the body
 landing more than them), Pressure (throwing 25% more) or Counter-punch (three counters a round). Your corner judges every round from
 your own numbers and shows it between rounds; on plan, the plan's punches do 6% more damage next round. Sticking to it in 60% of
 rounds pays +120 XP. Plan progress survives a resumed fight.
+
+## Privacy
+
+Twelve Rounds has no ads, analytics or accounts, and it sends no game data anywhere. The only exception
+is the claude.ai cloud save described below.
+
+- **Where saves live:** careers, settings, trophies, daily-challenge scores and the rest are kept in
+  the browser's local storage. In the Android app, they're kept in the app's own storage on the phone.
+- **What goes over the network:** the game loads its fonts from Google Fonts, so Google sees that
+  request, as it would for any site using Google Fonts. The Android app's internet permission is only
+  for those fonts. The claude.ai-hosted build also loads Three.js from cdnjs.
+- **Cloud saves (claude.ai build only):** when the game runs as a claude.ai artifact, it can sync your
+  careers to that artifact's storage, under your Claude account. That's subject to Anthropic's terms
+  and privacy policy. The GitHub Pages and Android versions never do this.
+- **Export codes:** an export code holds the whole career: your boxer's name, record and history.
+  Anyone you give it to can load that career.
+- **Copy and haptics:** the game copies to the clipboard only when you tap a copy button. It uses
+  vibration only for haptics, which you can turn off in Settings.
+- **Uninstalling and backups:** uninstalling the Android app deletes its careers, so export them
+  first. If Android's device backup is on, the system may include the app's saves in that backup, as
+  it does for most apps. Clearing a browser's site data deletes that browser's careers.
+
+## Disclaimer
+
+Twelve Rounds is an unofficial personal project, made for fun. It's a game, not a record of boxing
+history.
+
+- **Real boxers and fights:** the legends are original characters inspired by real boxers. Each one's
+  card names the boxer who inspired it, and some names, nicknames and hometowns echo the real ones. The
+  story chapters are drawn from famous real fights and named after them. Everything that happens in the
+  game is fiction. Some trainers and promoters are loosely inspired by real figures and are fictional
+  too. No boxer, trainer, promoter or estate is involved with this game, endorses it or is affiliated
+  with it.
+- **Organisations, places and brands:** the four sanctioning bodies (WBF, IBC, UBO and GBA) are
+  invented for the game. Any real organisation with a similar name or initials is unrelated. Madison
+  Square Garden, Caesars, MGM Grand, Mandalay Bay, Hard Rock, Golden Gloves, the Olympics, the Kronk
+  Gym and the International Boxing Hall of Fame (Canastota) are named for colour only. The "Thriller"
+  ring entrance is named after its dance. These names belong to their owners, who aren't affiliated
+  with the game and don't endorse it. The sponsors, gyms and promotion companies in the game are made
+  up.
+- **Samsung and Android:** Samsung, Galaxy and Galaxy Z Fold are trademarks of Samsung Electronics;
+  Android is a trademark of Google LLC. Twelve Rounds isn't affiliated with or endorsed by either.
+  They're named only to say what the app was made for and tested on.
+- **The Android app:** the release APK is signed with the project's own release key. It's meant for
+  sideloading, outside the Play Store. If you install it, you do so at your own risk.
+
+## License
+
+The game's own code and art are under the [MIT License](LICENSE), provided "as is", without warranty
+of any kind.
+
+That doesn't cover the third-party pieces listed in [THIRD_PARTY.md](THIRD_PARTY.md). They keep their
+own licenses or terms:
+
+- Three.js (MIT, its own notice);
+- the Google Fonts (OFL, loaded at run time);
+- the Gradle wrapper (Apache 2.0);
+- the Mixamo animation files and the motion data made from them (Adobe's terms);
+- the generated boxer models and the Duncan model, whose terms are still to be recorded.
